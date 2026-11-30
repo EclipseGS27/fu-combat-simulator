@@ -267,7 +267,9 @@ function act(actor, ctx) {
 			parts.push(`${t.name} ${t.side === 'H' ? 'surrenders' : 'is defeated'}`);
 		}
 	}
-	log?.push(`${actor.name} ${action.mp ? 'casts' : 'uses'} ${action.name}${action.roll === false ? '' : `${crit ? ' (critical!)' : fumble ? ' (fumble)' : ''} [${total}]`}: ${parts.join('; ') || 'no target'}.`);
+	// a multi-target spell says how many it hit and what it cost (MP × targets)
+	const spent = targets.length > 1 || action.perTarget ? ` on ${targets.length} target${targets.length > 1 ? 's' : ''}${pick.cost ? `, ${pick.cost} MP` : ''}` : pick.cost ? ` (${pick.cost} MP)` : '';
+	log?.push(`${actor.name} ${action.mp ? 'casts' : 'uses'} ${action.name}${spent}${action.roll === false ? '' : `${crit ? ' (critical!)' : fumble ? ' (fumble)' : ''} [${total}]`}: ${parts.join('; ') || 'no target'}.`);
 }
 
 /* ---------- one battle ---------- */
